@@ -1,0 +1,109 @@
+WITH lhd_dedup AS (
+    SELECT *
+    FROM (
+        SELECT 
+            lhd.*,
+            ROW_NUMBER() OVER (
+                PARTITION BY 
+                    CASE 
+                        WHEN REGEXP_LIKE(TRIM(facility_code), '^[0-9]') THEN TRIM(facility_code)
+                        ELSE SUBSTR(TRIM(facility_code), 1, 4)
+                    END
+                ORDER BY facility_name
+            ) AS rn
+        FROM lhd_lookup lhd
+        WHERE EXISTS (
+            SELECT 1 
+            FROM lhd_lookup l2
+            WHERE 
+                TRIM(l2.facility_code) = TRIM(lhd.facility_code)
+                OR SUBSTR(TRIM(l2.facility_code), 1, 4) = SUBSTR(TRIM(lhd.facility_code), 1, 4)
+        )
+    )
+    WHERE rn = 1
+),
+area_code_dedup AS (
+    SELECT *
+    FROM (
+        SELECT 
+            lhd.*,
+            ROW_NUMBER() OVER (
+                PARTITION BY TRIM(area_code)
+                ORDER BY facility_name
+            ) AS rn
+        FROM lhd_lookup lhd
+    )
+    WHERE rn = 1
+)
+
+SELECT 
+    COUNT(*) AS "COUNT(*)",
+    ns.assigningauthority AS "ASSIGNINGAUTHORITY",
+    SUBSTR(ns.assigningauthority, 1, INSTR(ns.assigningauthority, '.') - 1) AS "System",
+    pe_loc.code AS "Facility",
+    CASE 
+        WHEN lhd.lhd IS NOT NULL THEN lhd.lhd
+        ELSE NULL
+    END AS "LHD",
+    COALESCE(lhd.AHS, area.AHS) AS "AHS",
+    pe.customfield01 AS "CUSTOMFIELD01",
+
+    -- Ex Flag Logic
+    CASE 
+        WHEN UPPER(TRIM(pe.customfield01)) IN ('FALSE', 'NO') THEN 'FALSE\NO'
+        WHEN UPPER(TRIM(pe.customfield01)) IN ('TRUE', 'YES') THEN 'TRUE\YES'
+        ELSE ''
+    END AS "Ex Flag",
+
+    pe.customfield02 AS "CUSTOMFIELD02",
+    pe.adtevent AS "ADTEVENT",
+    SUBSTR(pe.reasonforrecordstatuschange, 1, 7) AS "ADT_TYPE",
+    pc.code AS "PatientClass",
+    pe.reasonforrecordstatuschange AS "REASONFORRECORDSTATUSCHANGE"
+
+FROM cr_ohcp_ohclinical.patientencounter@OHAUDIT_CR_DB_LINK pe
+INNER JOIN cr_ohcp_ohclinical.lk_namespace@OHAUDIT_CR_DB_LINK ns 
+    ON pe.externalidentifiernsid = ns.id
+INNER JOIN cr_ohcp_ohclinical.lk_patientclass@OHAUDIT_CR_DB_LINK pc 
+    ON pe.patientclassid = pc.id
+LEFT JOIN cr_ohcp_ohclinical.patientencounterloccode@OHAUDIT_CR_DB_LINK pe_loc 
+    ON pe_loc.id = pe.facilityid
+LEFT JOIN lhd_dedup lhd 
+    ON (
+        CASE 
+            WHEN REGEXP_LIKE(TRIM(pe_loc.code), '^[0-9]') THEN TRIM(pe_loc.code)
+            ELSE SUBSTR(TRIM(pe_loc.code), 1, 4)
+        END
+    ) = (
+        CASE 
+            WHEN REGEXP_LIKE(TRIM(lhd.facility_code), '^[0-9]') THEN TRIM(lhd.facility_code)
+            ELSE SUBSTR(TRIM(lhd.facility_code), 1, 4)
+        END
+    )
+LEFT JOIN area_code_dedup area
+    ON area.area_code = SUBSTR(TRIM(ns.assigningauthority), -4)
+
+WHERE pe.modifieddate BETWEEN 
+    TO_DATE('09/03/2026 00:00:00','DD/MM/YYYY HH24:MI:SS') 
+    AND TO_DATE('09/03/2026 23:59:59','DD/MM/YYYY HH24:MI:SS')
+
+GROUP BY
+    ns.assigningauthority,
+    SUBSTR(ns.assigningauthority, 1, INSTR(ns.assigningauthority, '.') - 1),
+    pe_loc.code,
+    CASE 
+        WHEN lhd.lhd IS NOT NULL THEN lhd.lhd
+        ELSE NULL
+    END,
+    COALESCE(lhd.AHS, area.AHS),
+    pe.customfield01,
+    CASE 
+        WHEN UPPER(TRIM(pe.customfield02)) IN ('FALSE', 'NO') THEN 'FALSE\NO'
+        WHEN UPPER(TRIM(pe.customfield02)) IN ('TRUE', 'YES') THEN 'TRUE\YES'
+        ELSE ''
+    END,
+    pe.customfield02,
+    pe.adtevent,
+    SUBSTR(pe.reasonforrecordstatuschange, 1, 7),
+    pc.code,
+    pe.reasonforrecordstatuschange;
