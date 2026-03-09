@@ -1,0 +1,1363 @@
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:40:23 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_extract_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:40:27 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_session_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:40:32 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_patient_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:40:36 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_auditevent_f_mv_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:54:36 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_extract_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:54:45 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_session_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:54:49 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_patient_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:54:54 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_auditevent_f_mv_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:57:26 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_extract_20230620';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:57:32 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_session_20230620';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:57:37 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_patient_20230620';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 10:57:42 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_auditevent_f_mv_20230620';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:25:31 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_extract_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:25:35 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_session_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:25:38 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_patient_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:25:42 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_auditevent_f_mv_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:43:33 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_extract_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:43:36 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_session_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:43:40 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_patient_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:43:44 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_auditevent_f_mv_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:43:55 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_extract_20230620';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:43:59 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_session_20230620';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:44:03 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_patient_20230620';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Wed Dec 13 11:44:07 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_auditevent_f_mv_20230620';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Thu Dec 14 13:39:44 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_extract_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Thu Dec 14 13:52:40 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_extract_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Thu Dec 14 13:52:44 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_session_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Thu Dec 14 13:52:47 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_patient_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+SQLcl: Release 19.2.1 Production on Thu Dec 14 13:52:51 2023
+
+Copyright (c) 1982, 2023, Oracle.  All rights reserved.
+
+Connected to:
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0
+
+old:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := '&1';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+new:DECLARE
+    v_view_name VARCHAR2(50);
+BEGIN
+    -- Set the view name
+    v_view_name := 'vw_ppa_auditevent_f_mv_20230619';  -- &1 will be replaced by the first argument passed while running this SQL file
+
+    -- Check if view name contains 'auditevent'
+    IF INSTR(LOWER(v_view_name), 'auditevent') > 0 THEN
+        -- Call the procedure to drop the materialized view
+        drop_materialized_view(v_view_name);
+    ELSE
+        -- Call the procedure to drop the dynamic view
+        Drop_Dynamic_View(v_view_name);
+    END IF;
+END;
+
+PL/SQL procedure successfully completed.
+
+
+
+Disconnected from Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.20.0.0.0

@@ -1,0 +1,202 @@
+WITH search_performed_patient AS (
+    SELECT
+        sessionid,
+        MAX(CASE WHEN name = 'Search parameter Identifier' THEN value END) AS search_patient_identifier,
+        MAX(CASE WHEN name = 'Search parameter Identifier Type' THEN value END) AS search_patient_identifier_type
+    FROM
+        vw_ppa_auditevent
+    WHERE
+        UPPER(eventtype) = 'SEARCH PERFORMED'
+    GROUP BY
+        sessionid
+)
+SELECT
+    s.sessionid,
+    s.clinicalportalsessionid,
+    s.starttime,
+    s.endtime,
+    s.restarttime,
+    s.eventresult,
+    s.userid,
+    s.userfirstname,
+    s.userlastname,
+    s.userrole,
+    COALESCE(s.patientid, sp.search_patient_identifier) AS patientid,
+    COALESCE(s.patientidassigningauthority, sp.search_patient_identifier_type) AS patientidassigningauthority,
+    s.visitid,
+    s.visitidassigningauthority,
+    s.visitfacilitycode,
+    NVL(s.systemid,
+        CASE COALESCE(s.patientidassigningauthority, sp.search_patient_identifier_type)
+            WHEN 'CHW AUID' THEN 'CHW'
+            WHEN 'GSAHS AUID' THEN 'GSGWAHS'
+            WHEN 'GWAHS AUID' THEN 'GSGWAHS'
+            WHEN 'HNE AUID' THEN 'HNE'
+            WHEN 'NCAHS AUID' THEN 'NCAHS'
+            WHEN 'NSCCAHS AUID' THEN 'NSCCAHS'
+            WHEN 'SESIAHS AUID' THEN 'SESIAHS'
+            WHEN 'SSWAHS AUID' THEN 'SSWAHS'
+            WHEN 'SVHS AUID' THEN 'SVHS'
+            WHEN 'SWAHS AUID' THEN 'SWAHS'
+            WHEN 'Auburn MRN' THEN 'SWAHS'
+            WHEN 'Blacktown MRN' THEN 'SWAHS'
+            WHEN 'Blue Mountains MRN' THEN 'SWAHS'
+            WHEN 'Camden MRN' THEN 'SWAHS'
+            WHEN 'Campbelltown MRN' THEN 'SSWAHS'
+            WHEN 'Canterbury MRN' THEN 'SSWAHS'
+            WHEN 'CHW MRN' THEN 'CHW'
+            WHEN 'Fairfield MRN' THEN 'SSWAHS'
+            WHEN 'Gosford MRN' THEN 'NSCCAHS'
+            WHEN 'HNE Mater MRN' THEN 'HNE'
+            WHEN 'Lithgow MRN' THEN 'SWAHS'
+            WHEN 'Liverpool MRN' THEN 'SWAHS'
+            WHEN 'Manly MRN' THEN 'NSCCAHS'
+            WHEN 'Mona Vale MRN' THEN 'NSCCAHS'
+            WHEN 'Mount Druitt MRN' THEN 'SWAHS'
+            WHEN 'NBH MRN' THEN 'NSCCAHS'
+            WHEN 'Nepean MRN' THEN 'SWAHS'
+            WHEN 'St George MRN' THEN 'SESIAHS'
+            WHEN 'St Joseph MRN' THEN 'SWAHS'
+            WHEN 'SVHS MRN' THEN 'SVHS'
+            WHEN 'Sutherland MRN' THEN 'SESIAHS'
+            WHEN 'Westmead MRN' THEN 'SWAHS'
+            WHEN 'WSAHSADT' THEN 'SWAHS'
+            WHEN 'WSAHSADT_WL' THEN 'SWAHS'
+            WHEN 'WSAHSADT_SE' THEN 'SWAHS'
+            WHEN 'eHealthAuth0Proda' THEN 'AUTH0PRODA'
+            ELSE NULL
+        END
+    ) AS systemid
+FROM (
+    -- Existing UNION of both parts in vw_ppa_session
+    SELECT
+        crpatient.sessionid,
+        login.clinicalportalsessionid,
+        login.starttime,
+        login.endtime,
+        login.restarttime,
+        login.eventresult,
+        login.userid,
+        login.userfirstname,
+        login.userlastname,
+        login.userrole,
+        crpatient.patientid,
+        crpatient.patientidassigningauthority,
+        login.visitid,
+        login.visitidassigningauthority,
+        login.visitfacilitycode,
+        login.systemid
+    FROM (
+        -- First Part: Concerto Login Events
+        SELECT
+            sessionid,
+            clinicalportalsessionid,
+            starttime,
+            endtime,
+            NVL(LEAD(starttime, 1) OVER (PARTITION BY sessionid ORDER BY starttime), CURRENT_DATE) AS restarttime,
+            eventresult,
+            userid,
+            NULL AS userfirstname,
+            NULL AS userlastname,
+            NULL AS userrole,
+            NULL AS visitid,
+            NULL AS visitidassigningauthority,
+            NULL AS visitfacilitycode,
+            NULL AS systemid
+        FROM (
+            SELECT
+                *
+            FROM
+                vw_ppa_auditevent
+            WHERE
+                LOWER(usernamespace) = 'system'
+                AND useridentifierid IS NULL
+                AND useridentifierns IS NULL
+                AND UPPER(eventtype) = 'LOGIN'
+                AND UPPER(eventsource) = 'CONCERTO'
+                -- Adjust date filter as needed
+        )
+        PIVOT (
+          LISTAGG(value)
+          FOR name
+          IN ('Clinical Portal Session ID' clinicalportalsessionid)
+        )
+    ) login
+    INNER JOIN (
+        -- Context Change Events
+        SELECT
+            sessionid,
+            clinicalportalsessionid,
+            starttime,
+            SUBSTR(crpatientid, 1, INSTR(crpatientid, '^') - 1) AS patientid,
+            SUBSTR(crpatientid, INSTR(crpatientid, '^') + 1) AS patientidassigningauthority
+        FROM (
+            SELECT
+                *
+            FROM
+                vw_ppa_auditevent
+            WHERE
+                UPPER(eventtype) = 'CONTEXT CHANGE'
+                AND UPPER(message) = 'CRPATIENT'
+                -- Adjust date filter as needed
+        )
+        PIVOT (
+            LISTAGG(value)
+            FOR name
+            IN (
+                'Clinical Portal Session ID' clinicalportalsessionid,
+                'CRPatient.Id.MRN' crpatientid
+            )
+        )
+    ) crpatient ON login.clinicalportalsessionid = crpatient.clinicalportalsessionid
+    UNION
+    -- Second Part: Platform Login Events
+    SELECT
+        sessionid,
+        sessionid AS clinicalportalsessionid,
+        starttime,
+        endtime,
+        NVL(LEAD(starttime, 1) OVER (PARTITION BY sessionid ORDER BY starttime), CURRENT_DATE) AS restarttime,
+        'Success' AS eventresult,
+        userid,
+        userfirstname,
+        userlastname,
+        userrole,
+        patientid,
+        CASE patientidassigningauthority
+            WHEN 'WSAHSADT' THEN 'SWAHS AUID'
+            WHEN 'WSAHSADT_WL' THEN 'SWAHS AUID'
+            WHEN 'WSAHSADT_SE' THEN 'SWAHS AUID'
+            ELSE patientidassigningauthority
+        END patientidassigningauthority,
+        visitid,
+        visitidassigningauthority,
+        visitfacilitycode,
+        systemid
+    FROM (
+        SELECT
+            *
+        FROM
+            vw_ppa_auditevent
+        WHERE
+            UPPER(eventtype) = 'LOGIN'
+            AND UPPER(eventsource) = 'PLATFORM'
+            -- Adjust date filter as needed
+    )
+    PIVOT (
+        LISTAGG(value)
+        FOR name
+        IN (
+            'SAML-user-name-first' userfirstname,
+            'SAML-user-name-last' userlastname,
+            'SAML-user-role' userrole,
+            'SAML-patient-identifier' patientid,
+            'SAML-patient-identifier-authority' patientidassigningauthority,
+            'SAML-visit-identifier' visitid,
+            'SAML-visit-identifier-authority' visitidassigningauthority,
+            'SAML-visit-facility' visitfacilitycode,
+            'SAML-system-identifier' systemid
+        )
+    )
+) s
+LEFT JOIN search_performed_patient sp ON s.sessionid = sp.sessionid

@@ -1,0 +1,15 @@
+SELECT evt."EVENTID",evt."SERVERID",evt."LOGGEDTIME",evt."STARTTIME",evt."ENDTIME",evt."TERMINALID",evt."SESSIONID",evt."USERID",evt."USERNAMESPACE",evt."USERIDENTIFIERID",evt."USERIDENTIFIERNS",evt."EVENTSOURCE",evt."EVENTTYPE",evt."MESSAGE",evt."EVENTRESULT", prm.name, prm.value
+    FROM auditevent evt
+    INNER JOIN auditeventparameter prm ON evt.eventid = prm.eventid
+    WHERE evt.eventtype IN (
+        'Context Change',
+        'Open Application',
+        'Download CSV file',
+        'Login',
+        'Logout',
+        'Open Document',
+        'Print Request',
+        'Privacy Override',
+        'Search Performed')
+    AND NOT (evt.message LIKE '%My Health Record Error' OR evt.message LIKE '%PCEHR Error')
+    AND evt.starttime >= TRUNC(CURRENT_DATE) - 1 /* GOLDENGATE_DDL_REPLICATION */

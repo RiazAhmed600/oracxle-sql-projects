@@ -1,0 +1,20 @@
+Error 6 initializing SQL*Plus
+SP2-0667: Message file sp1<lang>.msb not found
+SP2-0750: You may need to set ORACLE_HOME to your Oracle software directory
+Exception in thread "main" java.lang.NoClassDefFoundError: org/apache/hc/core5/http/ParseException
+	at java.lang.Class.getDeclaredConstructors0(Native Method)
+	at java.lang.Class.privateGetDeclaredConstructors(Class.java:2671)
+	at java.lang.Class.getConstructor0(Class.java:3075)
+	at java.lang.Class.newInstance(Class.java:412)
+	at oracle.dbtools.raptor.newscriptrunner.CommandRegistry.addListener(CommandRegistry.java:75)
+	at oracle.dbtools.raptor.newscriptrunner.CommandRegistry.addForAllStmtsListener(CommandRegistry.java:649)
+	at oracle.dbtools.commands.NetCommands.registerCommands(NetCommands.java:28)
+	at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.initSqlcl(SqlCli.java:196)
+	at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.runSqlcl(SqlCli.java:962)
+	at oracle.dbtools.raptor.scriptrunner.cmdline.SqlCli.main(SqlCli.java:369)
+Caused by: java.lang.ClassNotFoundException: org.apache.hc.core5.http.ParseException
+	at java.net.URLClassLoader.findClass(URLClassLoader.java:382)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:418)
+	at sun.misc.Launcher$AppClassLoader.loadClass(Launcher.java:355)
+	at java.lang.ClassLoader.loadClass(ClassLoader.java:351)
+	... 10 more

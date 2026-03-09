@@ -1,0 +1,43 @@
+open hn_gsgwau:zaf6<b*6RN|*@10.140.78.36
+lcd C:\Share\GSGW
+cd /home/hn_gsgwau/archive
+mput hn_gsgwau*
+bye
+
+open hn_ncahau:zaf6<b*6RN|*@10.140.78.36
+lcd C:\Share\NCAHS
+cd /home/hn_ncahau/archive
+mput hn_ncahau*
+bye
+
+open hn_nscchau:zaf6<b*6RN|*@10.140.78.36
+lcd C:\Share\NSCCAHS
+cd /home/hn_nscchau/archive
+mput hn_nscchau*
+bye
+
+open hn_sesiau:zaf6<b*6RN|*@10.140.78.36
+lcd C:\Share\SESIAHS
+cd /home/hn_sesiau/archive
+mput hn_sesiau*
+bye
+
+open hn_sswau:zaf6<b*6RN|*@10.140.78.36
+lcd C:\Share\SSWAHS
+cd /home/hn_sswau/archive
+mput hn_sswau*
+bye
+
+open hn_swahsau:zaf6<b*6RN|*@10.140.78.36
+lcd C:\Share\SWAHS
+cd /home/hn_swahsau/archive
+mput hn_swahsau*
+bye
+
+open hn_alexau:zaf6<b*6RN|*@10.140.78.36
+lcd C:\Share\CHW
+cd /home/hn_alexau/archive
+mput hn_chwau*
+bye
+
+sftp://hn_alexau:zaf6<b*6RN|*@10.140.78.36

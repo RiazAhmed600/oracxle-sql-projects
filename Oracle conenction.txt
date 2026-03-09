@@ -1,0 +1,35 @@
+tnsnames.ora location : D:\Oracle\product\12.1.0\client_1\Network\Admin
+
+for ohclinical, repository, docregistry ets 
+CR hostname :crprod-healthenet-db.cxnvfbj2va3v.ap-southeast-2.rds.amazonaws.com
+Service name: CRPROD
+
+Pws: Tb238483#49823g3wd
+
+For audit database, path audit or any audit database 
+Audit Hostname: crauditprod-healthenet-db.cxnvfbj2va3v.ap-southeast-2.rds.amazonaws.com
+Service : CRAUDITP
+pwd: Keg329asldkg#g4ahd
+
+---- Reporting Server details :
+Username = CR_RO_USER
+Password = YG238re52#0832gah
+
+RDS Read Replica details:
+
+Host = crprod-healthenet-db-readreplica.cxnvfbj2va3v.ap-southeast-2.rds.amazonaws.com
+DB_NAME = CRPROD
+Port = 1521
+
+
+
+
+
+Username = CR_AUDIT_RO_USER
+Password = TKH80639#o555EdSq4332
+
+RDS Read Replica details:
+
+Host = crauditprod-healthenet-db-readreplica.cxnvfbj2va3v.ap-southeast-2.rds.amazonaws.com
+DB_NAME = CRAUDITP
+Port = 1521

@@ -1,0 +1,6 @@
+Old query : 
+No of Rows : 
+524103
+
+New Query Extract no of rows : 
+524103

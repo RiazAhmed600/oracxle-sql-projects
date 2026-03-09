@@ -1,0 +1,93 @@
+SELECT systemid,
+        starttime,
+        endtime,
+        userid,
+        userfirstname,
+        userlastname,
+        userrole,
+        patientid,
+        patientidassigningauthority,
+        patientlastname,
+        patientfirstname,
+        patientothername,
+        patientdob,
+        visitid,
+        visitidassigningauthority,
+        visitfacilitycode,
+        event,
+        description
+    FROM (
+        SELECT
+            systemid,
+            TO_CHAR(starttime, 'dd-mm-yyyy HH24:MI:SS') AS starttime,
+            TO_CHAR(endtime, 'dd-mm-yyyy HH24:MI:SS') AS endtime,
+            userid,
+            userfirstname,
+            userlastname,
+            userrole,
+            NULL AS patientid,
+            NULL AS patientidassigningauthority,
+            NULL AS patientlastname,
+            NULL AS patientfirstname,
+            NULL AS patientothername,
+            NULL AS patientdob,
+            NULL AS visitid,
+            NULL AS visitidassigningauthority,
+            NULL AS visitfacilitycode,
+            'Login' AS event,
+            eventresult AS description
+        FROM vw_ppa_session
+        UNION
+        SELECT DISTINCT
+            usersession.systemid,
+            TO_CHAR(event.starttime, 'dd-mm-yyyy HH24:MI:SS') AS starttime,
+            TO_CHAR(event.endtime, 'dd-mm-yyyy HH24:MI:SS') AS endtime,
+            usersession.userid,
+            usersession.userfirstname,
+            usersession.userlastname,
+            usersession.userrole,
+            CASE event.eventtype
+                WHEN 'Logout' THEN NULL
+                ELSE usersession.patientid
+            END patientid,
+            CASE event.eventtype
+                WHEN 'Logout' THEN NULL
+                ELSE usersession.patientidassigningauthority
+            END patientidassigningauthority,
+            CASE event.eventtype
+                WHEN 'Logout' THEN NULL
+                ELSE patient.patientlastname
+            END patientlastname,
+            CASE event.eventtype
+                WHEN 'Logout' THEN NULL
+                ELSE patient.patientfirstname
+            END patientfirstname,
+            CASE event.eventtype
+                WHEN 'Logout' THEN NULL
+                ELSE patient.patientothername
+            END patientothername,
+            CASE event.eventtype
+                WHEN 'Logout' THEN NULL
+                ELSE TO_CHAR(patient.patientdob, 'dd-mm-yyyy')
+            END patientdob,
+            usersession.visitid,
+            usersession.visitidassigningauthority,
+            usersession.visitfacilitycode,
+            event.eventtype AS event,
+            CASE event.eventtype
+                WHEN 'Logout' THEN NULL
+                WHEN 'Search Performed' THEN TRIM(SUBSTR(event.message, INSTR(event.message, ',') + 1))
+                ELSE event.message
+            END description
+        FROM vw_ppa_session usersession
+        LEFT OUTER JOIN vw_ppa_patient patient ON usersession.sessionid = patient.sessionid
+            AND (usersession.patientid = patient.patientid
+            AND usersession.patientidassigningauthority = patient.patientidtype)
+        LEFT OUTER JOIN (
+            SELECT *
+            FROM vw_ppa_auditevent
+            WHERE NOT eventtype IN ('Login', 'Context Change')
+            AND NOT message LIKE '%EUID Resolver'
+        ) event ON usersession.sessionid = event.sessionid
+            AND event.starttime BETWEEN usersession.starttime AND usersession.restarttime
+    ) /* GOLDENGATE_DDL_REPLICATION */

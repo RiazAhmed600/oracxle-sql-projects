@@ -1,0 +1,59 @@
+WITH
+        summary
+    AS (
+        SELECT
+            *
+        FROM
+            vw_ppa_auditevent
+        WHERE
+            message = 'PCEHR - Clinical Repository, Dynamic Patient Summary'
+    )
+    SELECT
+        idlist.sessionid,
+        SUBSTR(idlist.patientid, 1, INSTR(idlist.patientid, '^^^') - 1) AS patientid,
+        CASE
+            WHEN INSTR(idlist.patientid, '^^^^') > 0 THEN SUBSTR(idlist.patientid, INSTR(idlist.patientid, '^^^') + LENGTH('^^^'), INSTR(idlist.patientid, '^^^^') - (INSTR(idlist.patientid, '^^^') + LENGTH('^^^')))
+            ELSE SUBSTR(idlist.patientid, INSTR(idlist.patientid, '^^^') + LENGTH('^^^'))
+        END AS patientidtype,
+        demographics.patientlastname,
+        demographics.patientfirstname,
+        demographics.patientothername,
+        demographics.patientdob
+    FROM (
+        SELECT
+            eventid,
+            sessionid,
+            TRIM(REGEXP_SUBSTR(value, '[^;]+', 1, lines.column_value)) AS patientid
+        FROM 
+            summary,
+            TABLE (
+                CAST (
+                    MULTISET (
+                        SELECT
+                            LEVEL
+                        FROM
+                            dual
+                        CONNECT BY LEVEl <= REGEXP_COUNT(value, ';') + 1
+                    ) AS SYS.odciNumberList
+                )
+            ) lines
+        WHERE
+            name = 'Patient.Id.IdList'
+    ) idlist
+    LEFT OUTER JOIN (
+        SELECT
+            eventid,
+            SUBSTR(patientname, 1, INSTR(patientname, '^') - 1) AS patientlastname,
+            SUBSTR(patientname, INSTR(patientname, '^') + 1, (INSTR(patientname, '^', 1, 2) - INSTR(patientname, '^') - 1)) AS patientfirstname,
+            SUBSTR(patientname, INSTR(patientname, '^', 1, 2) + 1, (INSTR(patientname, '^', 1, 3) - INSTR(patientname, '^', 1, 2) - 1)) AS patientothername,
+            TO_DATE(SUBSTR(patientdob, 1, 8), 'YYYYMMDD') AS patientdob
+        FROM
+            summary
+        PIVOT (
+          LISTAGG(value)
+          FOR name
+          IN ('Patient.Co.PatientName' patientname,
+            'Patient.Co.DateTimeOfBirth' patientdob
+          )
+        )
+    ) demographics ON idlist.eventid = demographics.eventid /* GOLDENGATE_DDL_REPLICATION */
